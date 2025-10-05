@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Fixed Nav</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif; }
+    body { line-height:1.4; }
+
+    /* ===== Navbar style ===== */
+    nav {
+      position:fixed;
+      top:0; left:0; width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 40px;
+      background:transparent;
+      transition:0.3s;
+      z-index:1000;
+    }
+
+    nav.scrolled {
+      background:#222;
+      box-shadow:0 3px 10px rgba(0,0,0,0.3);
+    }
+
+    .logo { color:#fff; font-size:1.5rem; font-weight:600; }
+
+    nav ul {
+      list-style:none;
+      display:flex;
+      gap:25px;
+    }
+
+    nav ul li a {
+      text-decoration:none;
+      color:white;
+      font-size:1rem;
+      padding:8px 14px;
+      border-radius:6px;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover {
+      background:#ff9800;
+      color:#000;
+      transform:scale(1.1);
+    }
+
+    /* ===== Mobile style ===== */
+    .hamburger { display:none; cursor:pointer; }
+    .hamburger div {
+      width:25px; height:3px; background:white; margin:5px; transition:0.3s;
+    }
+
+    @media (max-width:768px) {
+      nav ul {
+        position:fixed;
+        top:60px; right:0;
+        background:#222;
+        flex-direction:column;
+        width:200px;
+        transform:translateX(100%);
+        transition:0.3s;
+        padding:20px;
+      }
+      nav ul.show { transform:translateX(0); }
+      .hamburger { display:block; }
+    }
+
+    /* ===== Demo sections ===== */
+    section {
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:2rem;
+    }
+    section:nth-child(odd){background:#f4f4f4;}
+    section:nth-child(even){background:#ddd;}
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="logo">MySite</div>
+
+    <div class="hamburger" id="menu-btn">
+      <div></div><div></div><div></div>
+    </div>
+
+    <ul id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">🏠 Home Section</section>
+  <section id="about">📘 About Section</section>
+  <section id="services">⚙ Services Section</section>
+  <section id="contact">📞 Contact Section</section>
+
+  <script>
+    // scroll color change
+    const nav = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        nav.classList.add("scrolled");
+      } else {
+        nav.classList.remove("scrolled");
+      }
+    });
+
+    // mobile menu toggle
+    const menuBtn = document.getElementById("menu-btn");
+    const menu = document.getElementById("menu");
+
+    menuBtn.addEventListener("click", () => {
+      menu.classList.toggle("show");
+    });
+  </script>
+</body>
+</html>
